@@ -1,0 +1,35 @@
+== Final pipeline (model.py --cv) ==
+Nested 5-fold CV, 3 repeats, 424 training images
+
+model                       MAE   RMSE
+--------------------------------------
+b16_svr_views              3.97 
+b16_ridge_views            4.82 
+b16_zeroshot               8.79 
+l14_svr_views              4.13 
+l14_ridge_views            4.78 
+l14_zeroshot               9.04 
+BLEND                      3.91   5.33
+BLEND + snap               3.67   5.39
+
+exact match after snapping: 39.3%
+mean blend weights: b16_svr_views=0.578, b16_ridge_views=0.000, b16_zeroshot=0.162, l14_svr_views=0.183, l14_ridge_views=0.013, l14_zeroshot=0.046, intercept=0.062
+
+== With InsightFace experiment (model.py --cv --face) ==
+Nested 5-fold CV, 3 repeats, 424 training images
+
+model                       MAE   RMSE
+--------------------------------------
+b16_svr_views              3.97 
+b16_ridge_views            4.82 
+b16_zeroshot               8.79 
+l14_svr_views              4.13 
+l14_ridge_views            4.78 
+l14_zeroshot               9.04 
+face_svr                   7.88 
+insightface_age           12.45 
+BLEND                      3.91   5.33
+BLEND + snap               3.67   5.39
+
+exact match after snapping: 39.3%
+mean blend weights: b16_svr_views=0.578, b16_ridge_views=0.000, b16_zeroshot=0.162, l14_svr_views=0.183, l14_ridge_views=0.013, l14_zeroshot=0.046, face_svr=0.000, insightface_age=0.000, intercept=0.062
